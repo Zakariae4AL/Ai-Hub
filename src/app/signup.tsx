@@ -3,6 +3,8 @@ import { Text } from 'react-native';
 import { Link } from 'expo-router';
 import { Lock, Mail, User } from 'lucide-react-native';
 import { AuthScreen, Button, Field, styles } from '../components/Auth';
+import { supabase } from '@/lib/supabase';
+
 
 export default function SignUp() {
   const [name, setName] = useState('');
@@ -11,12 +13,17 @@ export default function SignUp() {
   const [confirm, setConfirm] = useState('');
   const [message, setMessage] = useState('');
 
-  const submit = () => {
+   const submit = async () => {
     if (!name.trim()) return setMessage('Enter your name.');
     if (!/^\S+@\S+\.\S+$/.test(email)) return setMessage('Enter a valid email.');
     if (password.length < 12) return setMessage('Use at least 12 characters.');
     if (password !== confirm) return setMessage('Passwords do not match.');
-    setMessage('Looks good. Real accounts come in Step 6.');
+    const { error } = await supabase.auth.signUp({
+      email: email.trim(),
+      password,
+      options: { data: { name: name.trim() } },
+    });
+    setMessage(error ? error.message : 'Check your email to confirm your account.');
   };
 
   return (
