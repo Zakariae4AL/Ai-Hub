@@ -3,16 +3,17 @@ import { Text } from 'react-native';
 import { Link } from 'expo-router';
 import { Lock, Mail } from 'lucide-react-native';
 import { AuthScreen, Button, Field, styles } from '../components/Auth';
+import { supabase } from '../lib/supabase';
 
 export default function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [message, setMessage] = useState('');
 
-  const submit = () => {
-    if (!/^\S+@\S+\.\S+$/.test(email)) return setMessage('Enter a valid email.');
-    if (!password) return setMessage('Enter your password.');
-    setMessage('Looks good. Real sign in comes in Step 6.');
+  const submit = async () => {
+    if (!email || !password) return setMessage('Enter your email and password.');
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
+    if (error) setMessage('Could not sign in. Check your details and confirm your email.');
   };
 
   return (
