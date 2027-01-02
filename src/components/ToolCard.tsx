@@ -1,12 +1,17 @@
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import { Tool } from '../data/tools';
 import { colors } from '../theme/colors';
+import { useRouter } from 'expo-router';
 
 export default function ToolCard({ name, description, url }: Tool) {
+    const router = useRouter();
   return (
     <Pressable
-      disabled={!url}
-      onPress={() => Linking.openURL(url)}
+        onPress={() =>
+        name === 'Higgsfield'
+          ? Linking.openURL(url)
+          : router.push({ pathname: '/chat', params: { tool: name } })
+      }
       style={({ pressed }) => [styles.card, pressed && { opacity: 0.7 }]}>
       <View style={styles.badge}><Text style={styles.letter}>{name[0]}</Text></View>
       <Text style={styles.name}>{name}</Text>
