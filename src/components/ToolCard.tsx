@@ -10,8 +10,7 @@ export default function ToolCard({ name, description, url }: Tool) {
         onPress={() =>
         name === 'Higgsfield'
           ? Linking.openURL(url)
-          : router.push({ pathname: '/chat', params: { tool: name } })
-      }
+          : router.push({ pathname: '/chat' as any, params: { tool: name } })      }
       style={({ pressed }) => [styles.card, pressed && { opacity: 0.7 }]}>
       <View style={styles.badge}><Text style={styles.letter}>{name[0]}</Text></View>
       <Text style={styles.name}>{name}</Text>
