@@ -15,6 +15,7 @@ function Screens() {
       </Stack.Protected>
       <Stack.Protected guard={!!session}>
         <Stack.Screen name="home" />
+        <Stack.Screen name="chat" />
       </Stack.Protected>
     </Stack>
   );
